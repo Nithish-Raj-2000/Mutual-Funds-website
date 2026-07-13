@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact — STACKLY</title>
+<meta name="description" content="STACKLY — a complete mutual funds & investment advisory ecosystem. SEBI-registered guidance, curated funds and goal-based planning.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='24' fill='%23e5b354'/><path d='M25 68 45 48l14 12 18-26' stroke='%23070d1f' stroke-width='9' fill='none' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap bar">
+    <a class="logo" href="index.html" aria-label="STACKLY home">
+      <span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-10"/><path d="M15 5h6v6"/></svg></span>
+      <span>STACK<em>LY</em></span>
+    </a>
+    <nav class="nav-menu" aria-label="Main navigation">
+      <ul class="nav-links">
+        <li><a href="index.html" class="">Home</a></li>
+        <li><a href="about.html" class="">About</a></li>
+        <li><a href="services.html" class="">Services</a></li>
+        <li><a href="funds.html" class="">Funds</a></li>
+        <li><a href="insights.html" class="">Insights</a></li>
+        <li><a href="contact.html" class="active">Contact</a></li>
+      </ul>
+      <div class="nav-cta">
+        <a href="login.html" class="btn btn-ghost">Log in</a>
+        <a href="signup.html" class="btn btn-gold">Open account <span class="btn-arrow">→</span></a>
+      </div>
+    </nav>
+    <button class="nav-toggle" aria-label="Toggle menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<main>
+<!-- 1 · HERO -->
+<section class="hero short" aria-label="Contact hero">
+  <canvas class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-glow g1"></div><div class="hero-glow g2"></div>
+  <div class="wrap" style="text-align:center;max-width:820px">
+    <span class="hero-badge"><span class="dot"></span> Replies within one business day</span>
+    <h1>Talk to a human who <span class="grad-text">talks straight</span></h1>
+    <p class="lead" style="margin-inline:auto;margin-top:1rem">Questions about a fund, your portfolio or getting started? Our advisors answer without jargon and without a sales pitch.</p>
+  </div>
+</section>
+
+<!-- 2 · CONTACT CHANNELS -->
+<section aria-label="Contact channels">
+  <div class="wrap">
+    <div class="grid c3">
+      <article class="card tilt reveal"><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92V21a1 1 0 0 1-1.09 1A19 19 0 0 1 2 3.09 1 1 0 0 1 3 2h4.09a1 1 0 0 1 1 .75l1 3.5a1 1 0 0 1-.27 1L7.5 9.5a16 16 0 0 0 7 7l2.25-2.32a1 1 0 0 1 1-.27l3.5 1a1 1 0 0 1 .75 1z"/></svg></span><h3>Call us</h3><p>Mon–Sat, 9 am – 7 pm IST<br><b>+91 90000 12345</b></p></article>
+      <article class="card tilt reveal" data-delay="1"><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/></svg></span><h3>Email us</h3><p>For queries, reviews &amp; support<br><b>hello@stackly.in</b></p></article>
+      <article class="card tilt reveal" data-delay="2"><span class="icon-chip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-5.5 7-11a7 7 0 1 0-14 0c0 5.5 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg></span><h3>Visit us</h3><p>Level 9, Trade Crest Tower<br>BKC, <b>Mumbai 400051</b></p></article>
+    </div>
+  </div>
+</section>
+
+<!-- 3 · FORM + MAP -->
+<section class="band" aria-label="Contact form">
+  <div class="wrap split" style="align-items:stretch">
+    <div class="reveal">
+      <span class="eyebrow">Write to us</span>
+      <h2 style="margin-bottom:1.6rem">Send a message</h2>
+      <form id="contactForm" novalidate>
+        <div class="grid c2" style="gap:0 1.2rem">
+          <div class="field"><label for="cName">Full name</label><input id="cName" name="name" type="text" data-rx="name" placeholder="e.g. Ananya Krishnan" required><small class="err">Enter 3–50 letters (spaces, . ' - allowed).</small></div>
+          <div class="field"><label for="cPhone">Phone</label><input id="cPhone" name="phone" type="tel" data-rx="phone" placeholder="10-digit mobile number" required><small class="err">Enter a valid Indian mobile number (starts 6–9).</small></div>
+        </div>
+        <div class="field"><label for="cEmail">Email address</label><input id="cEmail" name="email" type="email" data-rx="email" placeholder="you@example.com" required><small class="err">Enter a valid email like name@domain.com.</small></div>
+        <div class="field"><label for="cService">Service</label>
+          <select id="cService" name="service" required>
+            <option value="" selected disabled>Select a service</option>
+            <option>Mutual fund advisory</option>
+            <option>Goal-based planning</option>
+            <option>SIP management</option>
+            <option>Tax-saving (ELSS)</option>
+            <option>Retirement planning</option>
+            <option>Portfolio review</option>
+            <option>Other</option>
+          </select>
+          <small class="err">Please select a service.</small></div>
+        <div class="field"><label for="cMsg">Message</label><textarea id="cMsg" name="message" data-rx="message" placeholder="Tell us a little about your goals…" required></textarea><small class="err">Message should be 10–600 characters.</small></div>
+        <button type="submit" class="btn btn-gold">Send message <span class="btn-arrow">→</span></button>
+        <div class="form-ok">✓ Thanks! Your message is in. An advisor will reply within one business day.</div>
+      </form>
+    </div>
+    <div class="reveal map-side" data-delay="1">
+      <div class="art-frame map-frame">
+      <svg viewBox="0 0 560 560" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Stylised office location map">
+        <rect width="560" height="560" fill="#0e1a3c"/>
+        <g stroke="rgba(255,255,255,.1)" stroke-width="10" fill="none">
+          <path d="M-20 120 H580"/><path d="M-20 300 H580"/><path d="M-20 460 H580"/>
+          <path d="M140 -20 V580"/><path d="M360 -20 V580"/>
+        </g>
+        <g stroke="rgba(229,179,84,.35)" stroke-width="4" fill="none"><path d="M-20 210 C120 190 240 260 580 220"/></g>
+        <circle cx="360" cy="300" r="60" fill="rgba(46,230,168,.15)"/>
+        <circle cx="360" cy="300" r="60" fill="none" stroke="#2ee6a8" stroke-dasharray="4 8"/>
+        <path d="M360 258 c-17 0-30 13-30 30 0 22 30 48 30 48s30-26 30-48c0-17-13-30-30-30z" fill="#e5b354"/>
+        <circle cx="360" cy="288" r="11" fill="#070d1f"/>
+        <text x="360" y="392" text-anchor="middle" fill="#fff" font-family="Sora" font-size="15" font-weight="600">STACKLY HQ · BKC, Mumbai</text>
+      </svg>
+      </div>
+      <div class="hours-card">
+        <h3>🕘 Working hours</h3>
+        <ul>
+          <li><span>Monday – Friday</span><b>9:00 am – 7:00 pm IST</b></li>
+          <li><span>Saturday</span><b>9:00 am – 7:00 pm IST</b></li>
+          <li><span>Sunday &amp; market holidays</span><b>Closed</b></li>
+        </ul>
+        <p class="hours-note">Form &amp; email queries are answered within one business day.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · MINI FAQ -->
+<section aria-label="Contact FAQs">
+  <div class="wrap">
+    <div class="sec-head center reveal"><span class="eyebrow">Before you write</span><h2>Quick answers</h2></div>
+    <div class="faq reveal">
+      <details class="faq-item"><summary>How fast will I hear back?</summary><div class="faq-a">Within one business day for email and the form; calls are answered live Mon–Sat, 9 am – 7 pm IST.</div></details>
+      <details class="faq-item"><summary>Is the discovery call really free?</summary><div class="faq-a">Yes — 20 minutes with a SEBI-registered advisor, no card required and no obligation afterwards.</div></details>
+      <details class="faq-item"><summary>Do you support NRI investors?</summary><div class="faq-a">We onboard NRIs from most jurisdictions (excluding US/Canada FATCA-restricted cases). Mention your country of residence in the message.</div></details>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · CTA -->
+<section style="padding-top:0" aria-label="Call to action">
+  <div class="wrap">
+    <div class="cta-band reveal">
+      <div><h2>Prefer to just <span class="grad-text">get started?</span></h2><p>Open your free account now — you can always talk to an advisor once you're inside.</p></div>
+      <a href="signup.html" class="btn btn-gold" style="flex:none">Open free account <span class="btn-arrow">→</span></a>
+    </div>
+  </div>
+</section>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <a class="logo" href="index.html"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-10"/><path d="M15 5h6v6"/></svg></span><span>STACK<em>LY</em></span></a>
+        <p style="margin-top:1rem">A complete mutual funds &amp; investment advisory ecosystem. Research-backed portfolios, SEBI-registered guidance and goal-based planning — built for long-term wealth.</p>
+        <div class="socials">
+          <a href="404.html" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.5 8h4V24h-4V8zm7.5 0h3.8v2.2h.05c.53-1 1.83-2.2 3.77-2.2 4.03 0 4.78 2.65 4.78 6.1V24h-4v-8.5c0-2-.04-4.6-2.8-4.6-2.8 0-3.2 2.2-3.2 4.45V24H8V8z"/></svg></a>
+          <a href="404.html" aria-label="X"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.9 1.15h3.68l-8.04 9.19L24 22.85h-7.4l-5.8-7.58-6.64 7.58H.46l8.6-9.83L0 1.15h7.6l5.24 6.93 6.06-6.93z"/></svg></a>
+          <a href="404.html" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.16c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85C2.38 3.92 3.9 2.38 7.15 2.23 8.42 2.17 8.8 2.16 12 2.16zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98 1.28.06 1.69.07 4.95.07s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 1 0 18.16 12 6.16 6.16 0 0 0 12 5.84zm0 10.15A4 4 0 1 1 16 12a4 4 0 0 1-4 3.99zm6.4-11.85a1.44 1.44 0 1 0 1.44 1.44 1.44 1.44 0 0 0-1.44-1.44z"/></svg></a>
+          <a href="404.html" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M23.5 6.19a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.5A3.02 3.02 0 0 0 .5 6.19 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.81 3.02 3.02 0 0 0 2.12 2.14c1.88.5 9.38.5 9.38.5s7.5 0 9.38-.5a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.81zM9.6 15.6V8.4l6.27 3.6z"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <h4>Quick links</h4>
+        <ul class="footer-links">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="services.html">Services</a></li>
+          <li><a href="funds.html">Explore funds</a></li>
+          <li><a href="insights.html">Insights</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul class="footer-links">
+          <li><a href="services.html">Mutual fund advisory</a></li>
+          <li><a href="services.html">Goal-based planning</a></li>
+          <li><a href="services.html">SIP management</a></li>
+          <li><a href="services.html">Tax-saving (ELSS)</a></li>
+          <li><a href="services.html">Retirement planning</a></li>
+          <li><a href="services.html">Portfolio review</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Stay ahead of the market</h4>
+        <p>Get our weekly market brief and fund picks. No spam — unsubscribe anytime.</p>
+        <form class="footer-news" novalidate>
+          <input type="email" name="email" data-rx="email" placeholder="Your email address" aria-label="Email address" required>
+          <button class="btn btn-gold" type="submit">Join</button>
+        </form>
+        <p style="margin-top:1.2rem;font-size:.84rem">📍 Level 9, Trade Crest Tower, Mumbai 400051<br>📞 +91 90000 12345 &nbsp;·&nbsp; ✉ hello@stackly.in</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 STACKLY Wealth Pvt. Ltd. · AMFI-registered mutual fund distributor.</span>
+      <span><a href="404.html">Privacy</a> · <a href="404.html">Terms</a> · <a href="404.html">Disclosures</a></span>
+    </div>
+  </div>
+</footer>
+<script src="js/main.js"></script>
+</body>
+</html>

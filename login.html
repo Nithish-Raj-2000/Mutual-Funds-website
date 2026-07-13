@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — STACKLY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="auth-shell">
+  <aside class="auth-brand">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <a class="logo" href="index.html"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-10"/><path d="M15 5h6v6"/></svg></span><span>STACK<em>LY</em></span></a>
+    <p class="quote">"Wealth is built quietly, one disciplined month at a time."</p>
+    <div class="metrics">
+      <div><strong>₹2,400 Cr+</strong><span>Assets under advisory</span></div>
+      <div><strong>48K+</strong><span>Investors</span></div>
+      <div><strong>96%</strong><span>Retention</span></div>
+    </div>
+  </aside>
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <a href="index.html" class="auth-back"><span class="back-arrow">←</span> Back to home</a>
+      <h1>Welcome back</h1>
+      <p class="sub">Log in to your STACKLY account. Choose your role first.</p>
+      <div class="role-switch" role="tablist" aria-label="Select role">
+        <button type="button" class="on" data-role="customer">👤 Customer</button>
+        <button type="button" data-role="admin">🛡 Admin</button>
+      </div>
+      <form id="loginForm" novalidate>
+        <input type="hidden" id="roleInput" value="customer">
+        <div class="field"><label for="lEmail">Email address</label><input id="lEmail" name="email" type="email" data-rx="email" placeholder="you@example.com" required autocomplete="email"><small class="err">Enter a valid email like name@domain.com.</small></div>
+        <div class="field"><label for="lPass">Password</label>
+          <div class="pw-wrap"><input id="lPass" name="password" type="password" data-rx="password" placeholder="••••••••" required autocomplete="current-password"><button type="button" class="pw-toggle">SHOW</button></div>
+          <small class="err">Min 8 chars with upper, lower, number &amp; symbol.</small>
+        </div>
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.2rem;font-size:.85rem">
+          <label style="display:flex;gap:.45rem;align-items:center;color:var(--muted)"><input type="checkbox" style="accent-color:var(--gold);width:auto"> Remember me</label>
+          <a href="404.html" style="color:var(--indigo);font-weight:600">Forgot password?</a>
+        </div>
+        <div id="authError" style="display:none;margin-bottom:1rem;padding:.8rem 1rem;border-radius:12px;background:rgba(224,82,82,.1);color:#c73e3e;font-size:.88rem;font-weight:600"></div>
+        <button type="submit" class="btn btn-gold" style="width:100%">Log in <span class="btn-arrow">→</span></button>
+      </form>
+      <p class="auth-alt">New to STACKLY? <a href="signup.html">Create an account</a></p>
+      <p class="auth-alt" style="font-size:.78rem;margin-top:.8rem;color:#8a93aa">Demo — Customer: customer@stackly.com / Customer@123 · Admin: admin@stackly.com / Admin@123</p>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>

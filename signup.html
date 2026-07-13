@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Create account — STACKLY</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Sora:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="auth-shell">
+  <aside class="auth-brand">
+    <canvas class="hero-canvas" aria-hidden="true"></canvas>
+    <a class="logo" href="index.html"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-10"/><path d="M15 5h6v6"/></svg></span><span>STACK<em>LY</em></span></a>
+    <p class="quote">"The best day to start a SIP was ten years ago. The second best is today."</p>
+    <div class="metrics">
+      <div><strong>10 min</strong><span>Paperless onboarding</span></div>
+      <div><strong>₹500</strong><span>Minimum SIP</span></div>
+      <div><strong>0</strong><span>Hidden fees</span></div>
+    </div>
+  </aside>
+  <div class="auth-form-side">
+    <div class="auth-card">
+      <a href="login.html" class="auth-back"><span class="back-arrow">←</span> Back to login</a>
+      <h1>Create your account</h1>
+      <p class="sub">Join 48,000+ investors. Choose your role to begin.</p>
+      <div class="role-switch" role="tablist" aria-label="Select role">
+        <button type="button" class="on" data-role="customer">👤 Customer</button>
+        <button type="button" data-role="admin">🛡 Admin</button>
+      </div>
+      <form id="signupForm" novalidate>
+        <input type="hidden" id="roleInput" value="customer">
+        <div class="field"><label for="sName">Full name</label><input id="sName" name="fullname" type="text" data-rx="name" placeholder="e.g. Ananya Krishnan" required autocomplete="name"><small class="err">Enter 3–50 letters (spaces, . ' - allowed).</small></div>
+        <div class="field"><label for="sEmail">Email address</label><input id="sEmail" name="email" type="email" data-rx="email" placeholder="you@example.com" required autocomplete="email"><small class="err">Enter a valid email like name@domain.com.</small></div>
+        <div class="field"><label for="sPhone">Mobile number</label><input id="sPhone" name="phone" type="tel" data-rx="phone" placeholder="10-digit mobile number" required autocomplete="tel"><small class="err">Enter a valid Indian mobile number (starts 6–9).</small></div>
+        <div class="field"><label for="sPass">Password</label>
+          <div class="pw-wrap"><input id="sPass" name="password" type="password" data-rx="password" placeholder="Create a strong password" required autocomplete="new-password"><button type="button" class="pw-toggle">SHOW</button></div>
+          <small class="err">Min 8 chars with upper, lower, number &amp; symbol.</small>
+        </div>
+        <div class="field"><label for="sPass2">Confirm password</label><input id="sPass2" name="confirm" type="password" data-match="sPass" placeholder="Re-enter password" required autocomplete="new-password"><small class="err">Passwords don't match.</small></div>
+        <div id="authError" style="display:none;margin-bottom:1rem;padding:.8rem 1rem;border-radius:12px;background:rgba(224,82,82,.1);color:#c73e3e;font-size:.88rem;font-weight:600"></div>
+        <button type="submit" class="btn btn-gold" style="width:100%">Create account <span class="btn-arrow">→</span></button>
+        <p style="font-size:.76rem;color:var(--muted);margin-top:.9rem">By continuing you agree to our <a href="404.html" style="color:var(--indigo);font-weight:600">Terms</a> and <a href="404.html" style="color:var(--indigo);font-weight:600">Privacy Policy</a>.</p>
+      </form>
+      <p class="auth-alt">Already a member? <a href="login.html">Log in</a></p>
+    </div>
+  </div>
+</div>
+<script src="js/main.js"></script>
+</body>
+</html>
