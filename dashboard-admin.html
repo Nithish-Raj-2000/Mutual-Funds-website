@@ -12,19 +12,22 @@
 <body>
 <div class="dash" data-role="admin">
   <aside class="dash-side">
+    <button class="dash-close" aria-label="Close menu">✕</button>
     <a class="logo" href="dashboard-admin.html"><span class="logo-mark"><img src="assets/stackly-mark.webp" alt="" style="width:26px;height:26px;object-fit:contain"></span><span>STACK<em>LY</em></span></a>
     <span class="role-badge">🛡 Admin</span>
     <nav class="dash-nav" aria-label="Admin navigation">
-      <a href="dashboard-admin.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg> Overview</a>
-      <a href="404dash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 16c2.4.2 4.3 1.5 5 4"/></svg> Customers</a>
-      <a href="404dash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-10"/></svg> Funds</a>
-      <a href="404dash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg> Transactions</a>
-      <a href="404dash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10m6 10V4m6 16v-7"/><path d="M2 20h20"/></svg> Reports</a>
-      <a href="404dash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.85 1 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg> Settings</a>
+      <a href="#" class="on" data-view="overview"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg> Overview</a>
+      <a href="#" data-view="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 16c2.4.2 4.3 1.5 5 4"/></svg> Customers</a>
+      <a href="#" data-view="funds"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 17l6-6 4 4 8-10"/></svg> Funds</a>
+      <a href="#" data-view="transactions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18"/></svg> Transactions</a>
+      <a href="#" data-view="reports"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10m6 10V4m6 16v-7"/><path d="M2 20h20"/></svg> Reports</a>
+      <a href="#" data-view="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.85 1 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg> Settings</a>
     </nav>
     <div class="side-user">
       <div class="avatar" data-user-initial>A</div>
-      <span data-user-name>Admin</span>
+      <div class="side-user-meta">
+        <span data-user-name>Admin</span>        <small data-user-email></small>
+      </div>
     </div>
     <button class="btn btn-ghost" data-logout>Log out</button>
   </aside>
@@ -40,6 +43,8 @@
       </div>
     </div>
 
+    <!-- OVERVIEW -->
+    <section class="dash-view active" data-view="overview">
     <div class="dash-cards">
       <div class="dcard"><div class="k">Total AUM</div><div class="v">₹2,412 Cr</div><div class="d up">▲ +3.1% MoM</div></div>
       <div class="dcard"><div class="k">Active customers</div><div class="v">48,236</div><div class="d up">▲ +1,204 this month</div></div>
@@ -86,6 +91,140 @@
         </ul>
       </div>
     </div>
+    </section>
+
+    <!-- CUSTOMERS -->
+    <section class="dash-view" data-view="customers">
+      <div class="view-head"><h2>Customers</h2><p>48,236 investors across India — onboarding, KYC and portfolio health.</p></div>
+      <div class="dash-cards">
+        <div class="dcard"><div class="k">Active customers</div><div class="v">48,236</div><div class="d up">▲ +1,204 this month</div></div>
+        <div class="dcard"><div class="k">SIP investors</div><div class="v">31,480</div><div class="d up">65% of customer base</div></div>
+        <div class="dcard"><div class="k">Pending KYC</div><div class="v">142</div><div class="d down">▼ oldest 2 days</div></div>
+        <div class="dcard"><div class="k">Avg. portfolio</div><div class="v">₹3.8L</div><div class="d up">▲ +6% YoY</div></div>
+      </div>
+      <div class="panel">
+        <h2>All customers <a href="404dash.html">Export list →</a></h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Customer</th><th>Joined</th><th>Portfolio</th><th>SIPs</th><th>KYC</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><b>Priya Sharma</b><br><small style="color:rgba(255,255,255,.5)">priya@**.com</small></td><td>Jul 11, 2026</td><td>₹18.4L</td><td>4</td><td><span class="pill low">Verified</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">View</a></td></tr>
+              <tr><td><b>Karthik Nair</b><br><small style="color:rgba(255,255,255,.5)">karthik@**.com</small></td><td>Jul 10, 2026</td><td>₹6.2L</td><td>2</td><td><span class="pill mid">Pending</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">View</a></td></tr>
+              <tr><td><b>Meera Joseph</b><br><small style="color:rgba(255,255,255,.5)">meera@**.com</small></td><td>Jul 10, 2026</td><td>₹31.7L</td><td>5</td><td><span class="pill low">Verified</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">View</a></td></tr>
+              <tr><td><b>Sanjay Rao</b><br><small style="color:rgba(255,255,255,.5)">sanjay@**.com</small></td><td>Jul 9, 2026</td><td>₹2.1L</td><td>1</td><td><span class="pill high">Rejected</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">View</a></td></tr>
+              <tr><td><b>Anita Desai</b><br><small style="color:rgba(255,255,255,.5)">anita@**.com</small></td><td>Jul 8, 2026</td><td>₹12.9L</td><td>3</td><td><span class="pill low">Verified</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">View</a></td></tr>
+              <tr><td><b>Rahul Menon</b><br><small style="color:rgba(255,255,255,.5)">rahul@**.com</small></td><td>Jul 7, 2026</td><td>₹48.2L</td><td>6</td><td><span class="pill low">Verified</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">View</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FUNDS -->
+    <section class="dash-view" data-view="funds">
+      <div class="view-head"><h2>Funds</h2><p>The curated shelf — 30 recommended funds screened from 4,200+.</p></div>
+      <div class="dash-cards">
+        <div class="dcard"><div class="k">Listed funds</div><div class="v">30</div><div class="d up">Top 1% of universe</div></div>
+        <div class="dcard"><div class="k">Categories</div><div class="v">4</div><div class="d">Equity · Debt · Hybrid · ELSS</div></div>
+        <div class="dcard"><div class="k">Avg. 3-yr CAGR</div><div class="v">17.2%</div><div class="d up">▲ vs 14.1% benchmark</div></div>
+        <div class="dcard"><div class="k">Flagged for exit</div><div class="v">3</div><div class="d down">▼ Q3 review open</div></div>
+      </div>
+      <div class="panel">
+        <h2>Recommended shelf <a href="404dash.html">+ Add fund</a></h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Fund</th><th>Category</th><th>AUM</th><th>3-yr CAGR</th><th>Risk</th><th>Status</th><th></th></tr></thead>
+            <tbody>
+              <tr><td><b>Stackly Bluechip Focus</b></td><td>Large cap</td><td>₹412 Cr</td><td class="ret">15.4%</td><td><span class="pill low">Low–Mod</span></td><td><span class="pill low">Active</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Manage</a></td></tr>
+              <tr><td><b>Emerging India Mid Cap</b></td><td>Mid cap</td><td>₹388 Cr</td><td class="ret">22.1%</td><td><span class="pill mid">Moderate</span></td><td><span class="pill low">Active</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Manage</a></td></tr>
+              <tr><td><b>NextGen Small Cap Alpha</b></td><td>Small cap</td><td>₹296 Cr</td><td class="ret">27.6%</td><td><span class="pill high">High</span></td><td><span class="pill mid">Watch</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Manage</a></td></tr>
+              <tr><td><b>Balanced Advantage Core</b></td><td>Hybrid</td><td>₹342 Cr</td><td class="ret">13.2%</td><td><span class="pill low">Low–Mod</span></td><td><span class="pill low">Active</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Manage</a></td></tr>
+              <tr><td><b>Steady Income Short Duration</b></td><td>Debt</td><td>₹204 Cr</td><td class="ret">7.1%</td><td><span class="pill low">Low</span></td><td><span class="pill low">Active</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Manage</a></td></tr>
+              <tr><td><b>TaxShield ELSS Growth</b></td><td>ELSS</td><td>₹186 Cr</td><td class="ret">18.3%</td><td><span class="pill mid">Moderate</span></td><td><span class="pill low">Active</span></td><td><a class="btn btn-outline" style="padding:.35rem .9rem;font-size:.75rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Manage</a></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- TRANSACTIONS -->
+    <section class="dash-view" data-view="transactions">
+      <div class="view-head"><h2>Transactions</h2><p>Platform-wide order flow across SIPs, lump sums and redemptions.</p></div>
+      <div class="dash-cards">
+        <div class="dcard"><div class="k">Today's inflow</div><div class="v">₹1.42 Cr</div><div class="d up">▲ +8% vs avg day</div></div>
+        <div class="dcard"><div class="k">Today's outflow</div><div class="v">₹18.6L</div><div class="d">42 redemptions</div></div>
+        <div class="dcard"><div class="k">SIP debits today</div><div class="v">1,032</div><div class="d up">99.3% success</div></div>
+        <div class="dcard"><div class="k">Failed today</div><div class="v">7</div><div class="d down">▼ retry scheduled</div></div>
+      </div>
+      <div class="panel">
+        <h2>Latest orders <a href="404dash.html">View all →</a></h2>
+        <div class="table-scroll">
+          <table>
+            <thead><tr><th>Date</th><th>Customer</th><th>Fund</th><th>Type</th><th>Amount</th><th>Status</th></tr></thead>
+            <tbody>
+              <tr><td>Jul 15, 2026</td><td><b>Priya Sharma</b></td><td>Stackly Bluechip Focus</td><td>SIP</td><td>₹12,000</td><td><span class="pill low">Success</span></td></tr>
+              <tr><td>Jul 15, 2026</td><td><b>Rahul Menon</b></td><td>Emerging India Mid Cap</td><td>Lump sum</td><td>₹2,00,000</td><td><span class="pill low">Success</span></td></tr>
+              <tr><td>Jul 15, 2026</td><td><b>Karthik Nair</b></td><td>TaxShield ELSS Growth</td><td>SIP</td><td>₹5,000</td><td><span class="pill mid">Pending</span></td></tr>
+              <tr><td>Jul 15, 2026</td><td><b>Meera Joseph</b></td><td>Steady Income Short Duration</td><td>Redemption</td><td>₹75,000</td><td><span class="pill mid">Processing</span></td></tr>
+              <tr><td>Jul 14, 2026</td><td><b>Anita Desai</b></td><td>Balanced Advantage Core</td><td>SIP</td><td>₹8,000</td><td><span class="pill low">Success</span></td></tr>
+              <tr><td>Jul 14, 2026</td><td><b>Sanjay Rao</b></td><td>NextGen Small Cap Alpha</td><td>Lump sum</td><td>₹50,000</td><td><span class="pill high">Failed</span></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="dash-view" data-view="reports">
+      <div class="view-head"><h2>Reports</h2><p>Business, compliance and research reporting in one place.</p></div>
+      <div class="dash-grid">
+        <div class="panel">
+          <h2>Generate reports</h2>
+          <ul class="mini-list">
+            <li><div><b>📊 Monthly AUM report</b><br><span>June 2026 · AUM, flows &amp; category mix</span></div><a class="btn btn-outline" style="padding:.3rem .8rem;font-size:.72rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Download</a></li>
+            <li><div><b>🪪 KYC compliance summary</b><br><span>142 pending · 3 rejected this week</span></div><a class="btn btn-outline" style="padding:.3rem .8rem;font-size:.72rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Download</a></li>
+            <li><div><b>🔁 SIP book health</b><br><span>₹38.4 Cr/month · churn &amp; step-up analysis</span></div><a class="btn btn-outline" style="padding:.3rem .8rem;font-size:.72rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Download</a></li>
+            <li><div><b>💰 Revenue &amp; fees statement</b><br><span>Q1 FY27 advisory fee collections</span></div><a class="btn btn-outline" style="padding:.3rem .8rem;font-size:.72rem;color:#fff;border-color:rgba(255,255,255,.3)" href="404dash.html">Download</a></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>Scheduled reports</h2>
+          <ul class="mini-list">
+            <li><div><b>📣 Sunday Brief metrics</b><br><span>Weekly · Mondays 9:00 am</span></div><b style="color:#2ee6a8">Auto</b></li>
+            <li><div><b>📋 Quarterly fund review</b><br><span>Next run Oct 1, 2026</span></div><b style="color:#e5b354">Oct 1</b></li>
+            <li><div><b>🏛 AMFI compliance filing</b><br><span>Due Jul 31, 2026</span></div><b style="color:#ff8484">Jul 31</b></li>
+            <li><div><b>📦 Board pack</b><br><span>Next board meet Aug 5, 2026</span></div><b style="color:#6f86ff">Aug 5</b></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- SETTINGS -->
+    <section class="dash-view" data-view="settings">
+      <div class="view-head"><h2>Settings</h2><p>Platform configuration, team access and security.</p></div>
+      <div class="dash-grid">
+        <div class="panel">
+          <h2>Platform <a href="404dash.html">Edit →</a></h2>
+          <ul class="mini-list">
+            <li><span>Platform name</span><b>STACKLY Wealth</b></li>
+            <li><span>Support email</span><b>hello@stackly.in</b></li>
+            <li><span>New sign-ups</span><span class="pill low">Open</span></li>
+            <li><span>Maintenance mode</span><span class="pill low">Off</span></li>
+            <li><span>Rebalancing schedule</span><b>Semi-annual</b></li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2>Team &amp; security <a href="404dash.html">Manage →</a></h2>
+          <ul class="mini-list">
+            <li><span>Admin users</span><b>4</b></li>
+            <li><span>Two-factor login</span><span class="pill low">Required</span></li>
+            <li><span>Session timeout</span><b>30 minutes</b></li>
+            <li><span>Password policy</span><b>Strong · 90-day rotation</b></li>
+            <li><span>Audit log</span><span class="pill low">Enabled</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
   </main>
 </div>
 <script src="js/main.js"></script>

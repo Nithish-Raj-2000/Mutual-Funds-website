@@ -90,7 +90,16 @@ function stacklyCanvas(canvas) {
   }
 
   size();
-  window.addEventListener("resize", size);
+  /* debounced + change-checked: mobile URL-bar show/hide fires resize
+     constantly and would otherwise rebuild the particles every frame */
+  let rsT;
+  window.addEventListener("resize", () => {
+    clearTimeout(rsT);
+    rsT = setTimeout(() => {
+      const r = canvas.parentElement.getBoundingClientRect();
+      if (Math.abs(r.width - w) > 1 || Math.abs(r.height - h) > 1) size();
+    }, 150);
+  });
   if (reduced) { drawMarketLine(); } else { frame(); }
   /* pause when off-screen for performance */
   new IntersectionObserver(e => {
@@ -109,16 +118,24 @@ if (header) {
 const navToggle = document.querySelector(".nav-toggle"),
       navMenu   = document.querySelector(".nav-menu");
 if (navToggle && navMenu) {
-  navToggle.addEventListener("click", () => {
-    const open = navMenu.classList.toggle("open");
+  const setMenu = open => {
+    navMenu.classList.toggle("open", open);
     navToggle.classList.toggle("open", open);
+    header && header.classList.toggle("menu-open", open);
     navToggle.setAttribute("aria-expanded", open);
     document.body.style.overflow = open ? "hidden" : "";
+  };
+  navToggle.addEventListener("click", () => setMenu(!navMenu.classList.contains("open")));
+  navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => setMenu(false)));
+  /* tap on the dimmed area beside the drawer closes it */
+  document.addEventListener("click", e => {
+    if (navMenu.classList.contains("open") && !navMenu.contains(e.target) && !navToggle.contains(e.target)) setMenu(false);
   });
-  navMenu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
-    navMenu.classList.remove("open"); navToggle.classList.remove("open");
-    document.body.style.overflow = "";
-  }));
+  /* if the viewport grows past the mobile breakpoint (rotate / window
+     resize) while the menu is open, reset it so scrolling isn't locked */
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 960 && navMenu.classList.contains("open")) setMenu(false);
+  });
 }
 
 /* ---------- 3. Scroll reveal ---------- */
@@ -169,6 +186,16 @@ document.querySelectorAll(".tilt").forEach(card => {
   }
   dots.forEach((d, k) => d.addEventListener("click", () => { go(k); reset(); }));
   function reset() { clearInterval(timer); timer = setInterval(() => go(i + 1), 5500); }
+  /* swipe support on touch devices (CSS touch-action:pan-y keeps
+     vertical page scrolling intact) */
+  const slider = document.querySelector(".testi-slider");
+  let sx = null;
+  slider.addEventListener("pointerdown", e => { sx = e.clientX; });
+  slider.addEventListener("pointerup", e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx; sx = null;
+    if (Math.abs(dx) > 40) { go(dx < 0 ? i + 1 : i - 1); reset(); }
+  });
   reset();
 })();
 
@@ -192,7 +219,9 @@ function validateField(input) {
   }
   if (input.type === "checkbox" && "reqCheck" in input.dataset) ok = input.checked;
   if (input.tagName === "SELECT") ok = input.value !== "";
-  field && field.classList.toggle("invalid", !ok);
+  /* inputs without a .field wrapper (e.g. footer newsletter) carry
+     the invalid state themselves */
+  (field || input).classList.toggle("invalid", !ok);
   return ok;
 }
 function wireForm(form, onValid) {
@@ -207,8 +236,23 @@ function wireForm(form, onValid) {
     let all = true;
     form.querySelectorAll("input,textarea,select").forEach(i => { if (!validateField(i)) all = false; });
     if (all) onValid(form);
-    else form.querySelector(".field.invalid input,.field.invalid textarea,.field.invalid select")?.focus();
+    else form.querySelector(".field.invalid input,.field.invalid textarea,.field.invalid select,input.invalid")?.focus();
   });
+}
+
+/* success toast popup */
+let toastEl, toastT;
+function toast(msg) {
+  if (!toastEl) {
+    toastEl = document.createElement("div");
+    toastEl.className = "toast";
+    toastEl.setAttribute("role", "status");
+    document.body.appendChild(toastEl);
+  }
+  toastEl.textContent = msg;
+  clearTimeout(toastT);
+  requestAnimationFrame(() => toastEl.classList.add("show"));
+  toastT = setTimeout(() => toastEl.classList.remove("show"), 3500);
 }
 
 /* contact + newsletter forms */
@@ -216,10 +260,18 @@ wireForm(document.getElementById("contactForm"), f => {
   f.reset(); f.querySelector(".form-ok").classList.add("show");
   setTimeout(() => f.querySelector(".form-ok").classList.remove("show"), 5000);
 });
-document.querySelectorAll(".footer-news").forEach(f => wireForm(f, x => {
-  x.reset(); const b = x.querySelector(".btn"); const t = b.textContent;
-  b.textContent = "✓ Subscribed"; setTimeout(() => b.textContent = t, 3000);
-}));
+document.querySelectorAll(".footer-news").forEach(f => {
+  const err = document.createElement("small");
+  err.className = "news-err";
+  err.textContent = "Enter a valid email address.";
+  f.appendChild(err);
+  wireForm(f, x => {
+    x.reset(); x.querySelector("input").classList.remove("invalid");
+    const b = x.querySelector(".btn"); const t = b.textContent;
+    b.textContent = "✓ Subscribed"; setTimeout(() => b.textContent = t, 3000);
+    toast("🎉 Subscribed successfully! The Stackly Sunday Brief is on its way to your inbox.");
+  });
+});
 
 /* ---------- 7a. Custom dropdowns ----------
    Native select popups render outside the page and overflow small
@@ -259,7 +311,32 @@ document.querySelectorAll(".field select").forEach(sel => {
   shell.append(btn, menu);
 });
 
-/* ---------- 7b. Dead-click safety net ----------
+/* ---------- 7b. Demo routing: CTAs & cards → 404 ----------
+   On the main site pages (home, about, services, funds, insights,
+   contact) every CTA button and every card navigates to 404.html.
+   Real navigation keeps working: header menu, Log in / Open account,
+   logos, footer quick links, and in-page controls (forms, sliders,
+   testimonial dots, FAQ toggles). */
+if (document.querySelector(".site-header") && !document.querySelector(".dash")) {
+  /* CTA buttons and card links inside page content */
+  document.querySelectorAll("main a.btn, main .card-link").forEach(a =>
+    a.setAttribute("href", "404.html"));
+  /* footer "Services" column links → 404 (Quick links stay real nav) */
+  document.querySelectorAll(".footer-grid h4").forEach(h => {
+    if (h.textContent.trim() === "Services")
+      h.parentElement.querySelectorAll("a").forEach(a => a.setAttribute("href", "404.html"));
+  });
+  /* whole cards become clickable (links/buttons inside keep priority) */
+  document.querySelectorAll("main .card, main .step").forEach(card => {
+    card.style.cursor = "pointer";
+    card.addEventListener("click", e => {
+      if (e.target.closest("a,button,input,select,textarea,label")) return;
+      window.location.href = "404.html";
+    });
+  });
+}
+
+/* ---------- 7c. Dead-click safety net ----------
    Any link without a destination, or button without a behavior,
    routes to 404.html on the site and 404dash.html in dashboards. */
 document.addEventListener("click", e => {
@@ -271,9 +348,9 @@ document.addEventListener("click", e => {
     if (!href || href === "#") { e.preventDefault(); window.location.href = fallback; }
   } else if (el.tagName === "BUTTON") {
     const known = el.type === "submit" || el.onclick ||
-      /nav-toggle|pw-toggle|dash-burger/.test(el.className) ||
+      /nav-toggle|pw-toggle|dash-burger|dash-close/.test(el.className) ||
       el.closest(".role-switch,.testi-dots,.mode-switch,form") ||
-      el.hasAttribute("data-logout");
+      el.hasAttribute("data-logout") || el.hasAttribute("data-dash-home");
     if (!known) window.location.href = fallback;
   }
 });
@@ -286,6 +363,14 @@ const Auth = {
                  : sessionStorage.removeItem("stackly_session"); },
   current() { return JSON.parse(sessionStorage.getItem("stackly_session") || "null"); }
 };
+
+/* 404dash "Back to dashboard" → the logged-in user's dashboard, Overview tab */
+document.querySelectorAll("[data-dash-home]").forEach(b => b.addEventListener("click", () => {
+  const s = Auth.current();
+  if (!s) { window.location.href = "login.html"; return; }
+  sessionStorage.setItem("stackly_view_" + s.role, "overview");
+  window.location.href = s.role === "admin" ? "dashboard-admin.html" : "dashboard-customer.html";
+}));
 
 /* role pill switch (login & signup) */
 document.querySelectorAll(".role-switch").forEach(sw => {
@@ -350,14 +435,46 @@ wireForm(document.getElementById("signupForm"), f => {
     Auth.session(null); window.location.href = "login.html";
   }));
   const burger = document.querySelector(".dash-burger"), side = document.querySelector(".dash-side");
-  burger && burger.addEventListener("click", () => side.classList.toggle("open"));
+  burger && burger.addEventListener("click", e => { e.stopPropagation(); side.classList.toggle("open"); });
+  if (side) {
+    /* mobile drawer: close on outside tap or when a nav link is chosen */
+    document.addEventListener("click", e => {
+      if (side.classList.contains("open") && !side.contains(e.target)) side.classList.remove("open");
+    });
+    side.querySelectorAll(".dash-nav a").forEach(a => a.addEventListener("click", () => side.classList.remove("open")));
+    const closeBtn = side.querySelector(".dash-close");
+    closeBtn && closeBtn.addEventListener("click", () => side.classList.remove("open"));
+  }
+
+  /* tabbed sidebar views — each nav link opens its own section */
+  const views = document.querySelectorAll(".dash-view"),
+        vLinks = document.querySelectorAll(".dash-nav a[data-view]"),
+        viewKey = "stackly_view_" + need;
+  const showView = id => {
+    views.forEach(v => v.classList.toggle("active", v.dataset.view === id));
+    vLinks.forEach(x => x.classList.toggle("on", x.dataset.view === id));
+    sessionStorage.setItem(viewKey, id);
+    /* charts skip drawing while their view is hidden — nudge them */
+    window.dispatchEvent(new Event("resize"));
+  };
+  vLinks.forEach(a => a.addEventListener("click", e => {
+    e.preventDefault(); e.stopPropagation();
+    showView(a.dataset.view);
+    side && side.classList.remove("open");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }));
+  /* coming back from 404dash (history.back) reopens the view you left */
+  const lastView = sessionStorage.getItem(viewKey);
+  if (lastView && document.querySelector('.dash-view[data-view="' + lastView + '"]')) showView(lastView);
 
   /* line chart */
   const lc = document.getElementById("dashLine");
   if (lc) {
     const ctx = lc.getContext("2d"), pts = JSON.parse(lc.dataset.points);
     function draw() {
-      const w = lc.width = lc.parentElement.clientWidth - 8, h = lc.height = 240,
+      const pw = lc.parentElement.clientWidth;
+      if (pw < 40) return; /* view hidden — nothing to draw into */
+      const w = lc.width = pw - 8, h = lc.height = 240,
             max = Math.max(...pts) * 1.15, step = w / (pts.length - 1);
       ctx.clearRect(0, 0, w, h);
       ctx.strokeStyle = "rgba(255,255,255,.08)";
