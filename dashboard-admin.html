@@ -12,7 +12,8 @@
 <body>
 <div class="dash" data-role="admin">
   <aside class="dash-side">
-    <a class="logo" href="index.html"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-10"/><path d="M15 5h6v6"/></svg></span><span>STACK<em>LY</em></span></a>
+    <a class="logo" href="dashboard-admin.html"><span class="logo-mark"><img src="assets/stackly-mark.webp" alt="" style="width:26px;height:26px;object-fit:contain"></span><span>STACK<em>LY</em></span></a>
+    <span class="role-badge">🛡 Admin</span>
     <nav class="dash-nav" aria-label="Admin navigation">
       <a href="dashboard-admin.html" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg> Overview</a>
       <a href="404dash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2 21c1.2-3.5 4-5 7-5s5.8 1.5 7 5"/><circle cx="17.5" cy="9" r="2.5"/><path d="M17 16c2.4.2 4.3 1.5 5 4"/></svg> Customers</a>
@@ -21,17 +22,21 @@
       <a href="404dash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10m6 10V4m6 16v-7"/><path d="M2 20h20"/></svg> Reports</a>
       <a href="404dash.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.87l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06A1.7 1.7 0 0 0 15 19.4a1.7 1.7 0 0 0-1 1.55V21a2 2 0 1 1-4 0v-.09A1.7 1.7 0 0 0 9 19.4a1.7 1.7 0 0 0-1.87.34l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.7 1.7 0 0 0 4.6 15a1.7 1.7 0 0 0-1.55-1H3a2 2 0 1 1 0-4h.09A1.7 1.7 0 0 0 4.6 9a1.7 1.7 0 0 0-.34-1.87l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.55V3a2 2 0 1 1 4 0v.09a1.7 1.7 0 0 0 1 1.51 1.7 1.7 0 0 0 1.87-.34l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.7 1.7 0 0 0 19.4 9c.24.6.85 1 1.55 1H21a2 2 0 1 1 0 4h-.09a1.7 1.7 0 0 0-1.51 1z"/></svg> Settings</a>
     </nav>
-    <button class="btn btn-ghost" data-logout style="margin-top:auto">Log out</button>
+    <div class="side-user">
+      <div class="avatar" data-user-initial>A</div>
+      <span data-user-name>Admin</span>
+    </div>
+    <button class="btn btn-ghost" data-logout>Log out</button>
   </aside>
   <main class="dash-main">
     <div class="dash-top">
       <div style="display:flex;align-items:center;gap:.9rem">
         <button class="btn btn-ghost dash-burger" aria-label="Toggle menu" style="padding:.5rem .8rem">☰</button>
-        <div><h1 style="font-family:var(--font-d)">Admin console · <span data-user-name>Admin</span></h1><p>Platform health at a glance — Monday, July 13, 2026.</p></div>
+        <div><h1 style="font-family:var(--font-d)">Welcome back, <span data-user-name>Admin</span> 👋</h1><p>Platform health at a glance.</p></div>
       </div>
       <div style="display:flex;align-items:center;gap:.8rem">
+        <span data-user-email style="font-size:.84rem;color:rgba(255,255,255,.65)"></span>
         <a href="404dash.html" class="btn btn-gold" style="padding:.6rem 1.2rem;font-size:.85rem">+ Add fund</a>
-        <div class="avatar" data-user-initial>A</div>
       </div>
     </div>
 

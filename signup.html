@@ -13,7 +13,7 @@
 <div class="auth-shell">
   <aside class="auth-brand">
     <canvas class="hero-canvas" aria-hidden="true"></canvas>
-    <a class="logo" href="index.html"><span class="logo-mark"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l6-6 4 4 8-10"/><path d="M15 5h6v6"/></svg></span><span>STACK<em>LY</em></span></a>
+    <a class="logo" href="index.html"><span class="logo-mark"><img src="assets/stackly-mark.webp" alt="" style="width:26px;height:26px;object-fit:contain"></span><span>STACK<em>LY</em></span></a>
     <p class="quote">"The best day to start a SIP was ten years ago. The second best is today."</p>
     <div class="metrics">
       <div><strong>10 min</strong><span>Paperless onboarding</span></div>
@@ -23,7 +23,11 @@
   </aside>
   <div class="auth-form-side">
     <div class="auth-card">
-      <a href="login.html" class="auth-back"><span class="back-arrow">←</span> Back to login</a>
+      <a href="index.html" class="auth-back"><span class="back-arrow">←</span> Back to home</a>
+      <div class="mode-switch" aria-label="Log in or sign up">
+        <a href="login.html">Log in</a>
+        <a href="signup.html" class="on" aria-current="page">Sign up</a>
+      </div>
       <h1>Create your account</h1>
       <p class="sub">Join 48,000+ investors. Choose your role to begin.</p>
       <div class="role-switch" role="tablist" aria-label="Select role">
@@ -39,10 +43,19 @@
           <div class="pw-wrap"><input id="sPass" name="password" type="password" data-rx="password" placeholder="Create a strong password" required autocomplete="new-password"><button type="button" class="pw-toggle">SHOW</button></div>
           <small class="err">Min 8 chars with upper, lower, number &amp; symbol.</small>
         </div>
-        <div class="field"><label for="sPass2">Confirm password</label><input id="sPass2" name="confirm" type="password" data-match="sPass" placeholder="Re-enter password" required autocomplete="new-password"><small class="err">Passwords don't match.</small></div>
+        <div class="field"><label for="sPass2">Confirm password</label>
+          <div class="pw-wrap"><input id="sPass2" name="confirm" type="password" data-match="sPass" placeholder="Re-enter password" required autocomplete="new-password"><button type="button" class="pw-toggle">SHOW</button></div>
+          <small class="err">Passwords don't match.</small>
+        </div>
+        <div class="field">
+          <label style="display:flex;gap:.55rem;align-items:flex-start;font-weight:400;color:var(--muted);font-size:.85rem;cursor:pointer;text-transform:none;letter-spacing:0">
+            <input type="checkbox" id="sTerms" name="terms" data-req-check style="width:auto;accent-color:var(--gold);margin-top:.25rem">
+            <span>I agree to the <a href="404.html" style="color:var(--indigo);font-weight:600">Terms &amp; Conditions</a> and <a href="404.html" style="color:var(--indigo);font-weight:600">Privacy Policy</a>.</span>
+          </label>
+          <small class="err">Please accept the Terms &amp; Conditions to continue.</small>
+        </div>
         <div id="authError" style="display:none;margin-bottom:1rem;padding:.8rem 1rem;border-radius:12px;background:rgba(224,82,82,.1);color:#c73e3e;font-size:.88rem;font-weight:600"></div>
         <button type="submit" class="btn btn-gold" style="width:100%">Create account <span class="btn-arrow">→</span></button>
-        <p style="font-size:.76rem;color:var(--muted);margin-top:.9rem">By continuing you agree to our <a href="404.html" style="color:var(--indigo);font-weight:600">Terms</a> and <a href="404.html" style="color:var(--indigo);font-weight:600">Privacy Policy</a>.</p>
       </form>
       <p class="auth-alt">Already a member? <a href="login.html">Log in</a></p>
     </div>

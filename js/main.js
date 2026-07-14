@@ -10,6 +10,9 @@ function stacklyCanvas(canvas) {
   const ctx = canvas.getContext("2d");
   let w, h, particles = [], t = 0, raf;
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  /* the market line must not show through translucent panels (e.g. the
+     home hero portfolio card), so its clip region punches a hole there */
+  const holeEl = canvas.parentElement.querySelector(".hero-visual .glass-panel");
 
   function size() {
     const r = canvas.parentElement.getBoundingClientRect();
@@ -46,9 +49,23 @@ function stacklyCanvas(canvas) {
     ctx.fillStyle = f; ctx.fill();
   }
 
+  function drawMarketLine() {
+    if (!holeEl) { marketLine(); return; }
+    const pr = holeEl.getBoundingClientRect(), cr = canvas.getBoundingClientRect();
+    const x = pr.left - cr.left, y = pr.top - cr.top;
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, w, h);
+    if (ctx.roundRect) ctx.roundRect(x, y, pr.width, pr.height, 22);
+    else ctx.rect(x, y, pr.width, pr.height);
+    ctx.clip("evenodd");
+    marketLine();
+    ctx.restore();
+  }
+
   function frame() {
     ctx.clearRect(0, 0, w, h);
-    marketLine();
+    drawMarketLine();
     for (const p of particles) {
       p.x += p.vx * (0.5 + p.z); p.y += p.vy * (0.5 + p.z);
       if (p.x < 0 || p.x > w) p.vx *= -1;
@@ -74,7 +91,7 @@ function stacklyCanvas(canvas) {
 
   size();
   window.addEventListener("resize", size);
-  if (reduced) { marketLine(); } else { frame(); }
+  if (reduced) { drawMarketLine(); } else { frame(); }
   /* pause when off-screen for performance */
   new IntersectionObserver(e => {
     if (e[0].isIntersecting) { cancelAnimationFrame(raf); if (!reduced) frame(); }
@@ -173,6 +190,7 @@ function validateField(input) {
     const other = document.getElementById(input.dataset.match);
     ok = input.value !== "" && input.value === other.value;
   }
+  if (input.type === "checkbox" && "reqCheck" in input.dataset) ok = input.checked;
   if (input.tagName === "SELECT") ok = input.value !== "";
   field && field.classList.toggle("invalid", !ok);
   return ok;
@@ -203,12 +221,66 @@ document.querySelectorAll(".footer-news").forEach(f => wireForm(f, x => {
   b.textContent = "✓ Subscribed"; setTimeout(() => b.textContent = t, 3000);
 }));
 
+/* ---------- 7a. Custom dropdowns ----------
+   Native select popups render outside the page and overflow small
+   screens; replace with an in-field menu that scrolls internally. */
+document.querySelectorAll(".field select").forEach(sel => {
+  const shell = document.createElement("div");
+  shell.className = "select-shell";
+  sel.parentNode.insertBefore(shell, sel);
+  shell.appendChild(sel);
+  sel.style.display = "none";
+  sel.tabIndex = -1;
+  const btn = document.createElement("button");
+  btn.type = "button"; btn.className = "select-display";
+  btn.setAttribute("aria-haspopup", "listbox");
+  const menu = document.createElement("ul");
+  menu.className = "select-menu"; menu.setAttribute("role", "listbox");
+  [...sel.options].forEach(o => {
+    if (o.value === "") return;
+    const li = document.createElement("li");
+    li.textContent = o.textContent; li.setAttribute("role", "option");
+    li.addEventListener("click", () => {
+      sel.value = o.value;
+      btn.textContent = o.textContent; btn.classList.remove("placeholder");
+      menu.querySelectorAll("li").forEach(x => x.classList.remove("sel"));
+      li.classList.add("sel");
+      shell.classList.remove("open");
+      sel.dispatchEvent(new Event("input", { bubbles: true }));
+    });
+    menu.appendChild(li);
+  });
+  const ph = sel.options[0] && sel.options[0].value === "" ? sel.options[0].textContent : "Select…";
+  btn.textContent = sel.value ? sel.selectedOptions[0].textContent : ph;
+  if (!sel.value) btn.classList.add("placeholder");
+  btn.addEventListener("click", () => shell.classList.toggle("open"));
+  document.addEventListener("click", e => { if (!shell.contains(e.target)) shell.classList.remove("open"); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") shell.classList.remove("open"); });
+  shell.append(btn, menu);
+});
+
+/* ---------- 7b. Dead-click safety net ----------
+   Any link without a destination, or button without a behavior,
+   routes to 404.html on the site and 404dash.html in dashboards. */
+document.addEventListener("click", e => {
+  const el = e.target.closest("a,button");
+  if (!el) return;
+  const fallback = document.querySelector(".dash") ? "404dash.html" : "404.html";
+  if (el.tagName === "A") {
+    const href = el.getAttribute("href");
+    if (!href || href === "#") { e.preventDefault(); window.location.href = fallback; }
+  } else if (el.tagName === "BUTTON") {
+    const known = el.type === "submit" || el.onclick ||
+      /nav-toggle|pw-toggle|dash-burger/.test(el.className) ||
+      el.closest(".role-switch,.testi-dots,.mode-switch,form") ||
+      el.hasAttribute("data-logout");
+    if (!known) window.location.href = fallback;
+  }
+});
+
 /* ---------- 8. Role-based auth (demo, localStorage) ---------- */
 const Auth = {
-  users() { return JSON.parse(localStorage.getItem("stackly_users") || "null") || [
-    { name: "Stackly Admin",  email: "admin@stackly.com",    phone: "9000000001", password: "Admin@123",    role: "admin" },
-    { name: "Priya Sharma",   email: "customer@stackly.com", phone: "9000000002", password: "Customer@123", role: "customer" }
-  ];},
+  users() { return JSON.parse(localStorage.getItem("stackly_users") || "null") || []; },
   save(u) { localStorage.setItem("stackly_users", JSON.stringify(u)); },
   session(s) { s ? sessionStorage.setItem("stackly_session", JSON.stringify(s))
                  : sessionStorage.removeItem("stackly_session"); },
@@ -237,11 +309,18 @@ wireForm(document.getElementById("loginForm"), f => {
         role  = document.getElementById("roleInput").value,
         user  = Auth.users().find(u => u.email === email && u.password === pass),
         errBox = document.getElementById("authError");
-  if (!user) { errBox.textContent = "No account matches that email and password."; errBox.style.display = "block"; return; }
+  if (!user) { errBox.textContent = "No account matches that email and password. Create an account first."; errBox.style.background = "rgba(224,82,82,.1)"; errBox.style.color = "#c73e3e"; errBox.style.display = "block"; return; }
   if (user.role !== role) { errBox.textContent = `This account is registered as ${user.role}. Switch the role above and try again.`; errBox.style.display = "block"; return; }
   Auth.session({ name: user.name, email: user.email, role: user.role });
   window.location.href = user.role === "admin" ? "dashboard-admin.html" : "dashboard-customer.html";
 });
+/* success note after redirect from signup */
+if (document.getElementById("loginForm") && new URLSearchParams(location.search).get("registered") === "1") {
+  const box = document.getElementById("authError");
+  box.textContent = "✓ Account created! Log in with your new credentials.";
+  box.style.background = "rgba(46,230,168,.14)"; box.style.color = "#0d8f63";
+  box.style.display = "block";
+}
 
 /* signup */
 wireForm(document.getElementById("signupForm"), f => {
@@ -255,8 +334,7 @@ wireForm(document.getElementById("signupForm"), f => {
   const user = { name: f.fullname.value.trim(), email, phone: f.phone.value.trim(),
                  password: f.password.value, role: document.getElementById("roleInput").value };
   users.push(user); Auth.save(users);
-  Auth.session({ name: user.name, email: user.email, role: user.role });
-  window.location.href = user.role === "admin" ? "dashboard-admin.html" : "dashboard-customer.html";
+  window.location.href = "login.html?registered=1";
 });
 
 /* ---------- 9. Dashboard boot ---------- */
@@ -267,6 +345,7 @@ wireForm(document.getElementById("signupForm"), f => {
   if (!s || s.role !== need) { window.location.href = "login.html"; return; }
   document.querySelectorAll("[data-user-name]").forEach(el => el.textContent = s.name.split(" ")[0]);
   document.querySelectorAll("[data-user-initial]").forEach(el => el.textContent = s.name[0].toUpperCase());
+  document.querySelectorAll("[data-user-email]").forEach(el => el.textContent = s.email);
   document.querySelectorAll("[data-logout]").forEach(b => b.addEventListener("click", () => {
     Auth.session(null); window.location.href = "login.html";
   }));
